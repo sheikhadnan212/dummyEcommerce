@@ -1,0 +1,264 @@
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.detail__media {
+  position: sticky;
+  top: 88px;
+}
+
+.detail__main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 8px;
+}
+
+.detail__breadcrumb {
+  font-size: 12px;
+  color: #71717a;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.detail__breadcrumb a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.detail__brand {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #71717a;
+  font-weight: 600;
+}
+
+.detail__title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #0a0a0a;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.detail__priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.detail__price {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0a0a0a;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail__original {
+  font-size: 14px;
+  color: #a1a1aa;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.detail__saleTag {
+  align-self: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: #dc2626;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+
+.detail__divider {
+  height: 1px;
+  background: #e4e4e7;
+}
+
+.detail__description {
+  font-size: 14px;
+  color: #52525b;
+  line-height: 1.65;
+}
+
+.detail__descriptionTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0a0a0a;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.detail__stockNote {
+  font-size: 12px;
+  color: #b45309;
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+.detail__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.detail__cta {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.detail__qty {
+  flex-shrink: 0;
+}
+
+.detail__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #52525b;
+  margin-bottom: 8px;
+}
+
+.detail__back:hover {
+  color: #0a0a0a;
+}
+
+.detail__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: #71717a;
+  border-top: 1px solid #f4f4f5;
+  padding-top: 16px;
+}
+
+.detail__metaRow {
+  display: flex;
+  justify-content: space-between;
+}
+
+.detail__metaKey {
+  color: #a1a1aa;
+}
+
+.detail__metaVal {
+  color: #52525b;
+  font-weight: 500;
+}
+
+.error,
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 96px 24px;
+  text-align: center;
+  color: #52525b;
+}
+
+.error__title,
+.loading__title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0a0a0a;
+}
+
+.loading__skeleton {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  width: 100%;
+}
+
+.loading__media {
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  background: linear-gradient(
+    100deg,
+    #f4f4f5 30%,
+    #fafafa 50%,
+    #f4f4f5 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.loading__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.loading__line {
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(
+    100deg,
+    #f4f4f5 30%,
+    #fafafa 50%,
+    #f4f4f5 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.loading__line--w30 {
+  width: 30%;
+}
+.loading__line--w60 {
+  width: 60%;
+}
+.loading__line--w80 {
+  width: 80%;
+}
+.loading__line--w40 {
+  width: 40%;
+}
+.loading__line--h20 {
+  height: 20px;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .detail__media {
+    position: static;
+  }
+
+  .detail__title {
+    font-size: 22px;
+  }
+
+  .detail__cta {
+    flex-direction: column;
+  }
+
+  .loading__skeleton {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}

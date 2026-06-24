@@ -1,0 +1,25 @@
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--spinner-track, rgba(0, 0, 0, 0.1));
+  border-top-color: var(--spinner-fill, #0a0a0a);
+  border-radius: 50%;
+  animation: spinner-rotate 720ms linear infinite;
+}
+
+.spinner--lg {
+  width: 32px;
+  height: 32px;
+  border-width: 3px;
+}
+
+.spinner--invert {
+  --spinner-track: rgba(255, 255, 255, 0.25);
+  --spinner-fill: #ffffff;
+}
+
+@keyframes spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}

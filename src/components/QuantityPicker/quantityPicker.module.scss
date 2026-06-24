@@ -1,0 +1,47 @@
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.qty__btn {
+  width: 36px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #0a0a0a;
+  transition: background 150ms ease;
+}
+
+.qty__btn:hover:not(:disabled) {
+  background: #f4f4f5;
+}
+
+.qty__btn:disabled {
+  color: #d4d4d8;
+  cursor: not-allowed;
+}
+
+.qty__value {
+  min-width: 32px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0a0a0a;
+  user-select: none;
+}
+
+.qty--sm .qty__btn {
+  width: 30px;
+  height: 32px;
+}
+
+.qty--sm .qty__value {
+  min-width: 26px;
+  font-size: 13px;
+}

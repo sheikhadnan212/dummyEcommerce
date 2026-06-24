@@ -1,0 +1,153 @@
+.listing {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.listing__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.listing__title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0a0a0a;
+  letter-spacing: -0.01em;
+}
+
+.listing__sub {
+  font-size: 13px;
+  color: #71717a;
+  margin-top: 4px;
+}
+
+.listing__count {
+  font-size: 13px;
+  color: #52525b;
+  font-variant-numeric: tabular-nums;
+}
+
+.listing__filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid #d4d4d8;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  color: #52525b;
+  text-transform: capitalize;
+  transition: all 150ms ease;
+}
+
+.chip:hover {
+  border-color: #0a0a0a;
+  color: #0a0a0a;
+}
+
+.chip--active {
+  background: #0a0a0a;
+  color: #fff;
+  border-color: #0a0a0a;
+}
+
+.listing__loading {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 1024px) {
+  .listing__loading {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .listing__loading {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .listing__loading {
+    grid-template-columns: 1fr;
+  }
+}
+
+.skeleton {
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.skeleton__media {
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(
+    100deg,
+    #f4f4f5 30%,
+    #fafafa 50%,
+    #f4f4f5 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.skeleton__line {
+  height: 12px;
+  margin: 12px 14px;
+  border-radius: 4px;
+  background: linear-gradient(
+    100deg,
+    #f4f4f5 30%,
+    #fafafa 50%,
+    #f4f4f5 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.skeleton__line:last-child {
+  width: 50%;
+  margin-bottom: 16px;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 64px 24px;
+  text-align: center;
+  color: #52525b;
+}
+
+.error__title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0a0a0a;
+}
+
+.error__body {
+  font-size: 14px;
+  max-width: 360px;
+}
